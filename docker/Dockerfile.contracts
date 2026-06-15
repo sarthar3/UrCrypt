@@ -1,0 +1,18 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Install dependencies
+COPY package*.json ./
+RUN npm ci
+
+# Copy source code
+COPY . .
+
+# Expose Hardhat node port
+EXPOSE 8545
+
+# Start Hardhat node
+CMD ["npx", "hardhat", "node"]
+
+# Made with Bob
